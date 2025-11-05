@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kamus Expression After Effects</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="app-header">
+    <div class="logo">KuhyaKuyaTools</div>
+    <div>
+      <h1>Kamus Expression After Effects</h1>
+      <p>Eksplorasi pustaka ekspresi lengkap After Effects dengan penjelasan, pengaturan interaktif, dan generator otomatis siap salin.</p>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <section class="expression-browser">
+      <div class="toolbar">
+        <label for="search" class="sr-only">Cari expression</label>
+        <input id="search" type="search" placeholder="Cari nama, kategori, atau kata kunci..." />
+        <label for="category">Kategori</label>
+        <select id="category">
+          <option value="all">Semua kategori</option>
+        </select>
+      </div>
+      <div id="expression-list" class="expression-list" aria-live="polite"></div>
+    </section>
+
+    <section class="expression-detail" aria-live="polite">
+      <div id="detail-placeholder" class="detail-placeholder">
+        <h2>Pilih expression</h2>
+        <p>Pilih salah satu expression untuk melihat penjelasan, sesuaikan parameter dengan slider tipis, dan tentukan durasi start &amp; end berformat <strong>0:00:00:00</strong>.</p>
+      </div>
+
+      <div id="detail-panel" class="detail-panel" hidden>
+        <div class="detail-header">
+          <div>
+            <h2 id="expression-name"></h2>
+            <p id="expression-category"></p>
+          </div>
+          <span class="watermark">KuhyaKuyaTools</span>
+        </div>
+        <p id="expression-description" class="detail-description"></p>
+
+        <div>
+          <h3>Parameter</h3>
+          <form id="parameter-form" class="parameter-form"></form>
+        </div>
+
+        <div class="timeline-settings">
+          <h3>Timeline</h3>
+          <div class="time-inputs">
+            <label>
+              Mulai
+              <input id="time-start" type="text" placeholder="0:00:00:00" value="0:00:00:00" maxlength="11" />
+            </label>
+            <label>
+              Selesai
+              <input id="time-end" type="text" placeholder="0:00:05:00" value="0:00:05:00" maxlength="11" />
+            </label>
+          </div>
+          <div class="marker-options">
+            <label class="marker-toggle">
+              <input id="marker-start" type="checkbox" /> Tambah marker mulai
+            </label>
+            <label class="marker-toggle">
+              <input id="marker-end" type="checkbox" /> Tambah marker akhir
+            </label>
+          </div>
+        </div>
+
+        <div class="generator">
+          <button id="generate" type="button" class="accent">Generate Expression</button>
+          <div class="output" hidden>
+            <div class="output-header">
+              <h3>Expression hasil generate</h3>
+              <button id="copy" type="button" class="ghost">Salin</button>
+            </div>
+            <pre><code id="output-code"></code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p>© <span id="year"></span> KuhyaKuyaTools · Kamus Expression After Effects.</p>
+  </footer>
+
+  <script src="scripts.js"></script>
+</body>
+</html>
