@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kamus Expression After Effect</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="header-content">
+        <h1>Kamus Expression After Effect</h1>
+        <p>
+          Jelajahi dan konfigurasi expression After Effects lengkap dengan durasi
+          dan penanda waktunya. Semua expression yang dihasilkan otomatis
+          menyertakan watermark <strong>KuhyaKuyaTools</strong>.
+        </p>
+      </div>
+      <div class="header-controls">
+        <label class="search-label" for="expression-search">
+          <span>Cari Expression</span>
+          <input
+            type="search"
+            id="expression-search"
+            placeholder="Cari nama, kategori, atau kata kunci..."
+          />
+        </label>
+      </div>
+    </header>
+
+    <main class="app-main">
+      <aside class="expression-list" aria-label="Daftar expression">
+        <h2>Daftar Expression</h2>
+        <ul id="expression-items"></ul>
+      </aside>
+
+      <section class="expression-detail" aria-live="polite">
+        <div class="detail-header">
+          <h2 id="expression-title">Pilih expression</h2>
+          <span class="expression-category" id="expression-category"></span>
+        </div>
+        <p id="expression-description" class="expression-description">
+          Silakan pilih expression pada daftar untuk melihat detail, pengaturan,
+          serta generator kodenya.
+        </p>
+
+        <div class="time-settings card">
+          <h3>Durasi &amp; Penanda</h3>
+          <div class="time-inputs">
+            <label>
+              <span>Durasi Mulai</span>
+              <input
+                type="text"
+                id="start-time"
+                placeholder="0:00:00:00"
+                value="0:00:00:00"
+              />
+            </label>
+            <label>
+              <span>Durasi Selesai</span>
+              <input
+                type="text"
+                id="end-time"
+                placeholder="0:00:10:00"
+                value="0:00:10:00"
+              />
+            </label>
+            <label>
+              <span>Frame Rate (fps)</span>
+              <input
+                type="number"
+                id="frame-rate"
+                min="1"
+                max="120"
+                value="24"
+              />
+            </label>
+          </div>
+          <label class="marker-toggle">
+            <input type="checkbox" id="marker-toggle" />
+            <span>Tambahkan marker awal &amp; akhir</span>
+          </label>
+          <div class="marker-inputs" id="marker-inputs">
+            <label>
+              <span>Nama Marker Awal</span>
+              <input type="text" id="marker-start" value="Start" />
+            </label>
+            <label>
+              <span>Nama Marker Akhir</span>
+              <input type="text" id="marker-end" value="End" />
+            </label>
+          </div>
+        </div>
+
+        <div class="controls card" id="dynamic-controls">
+          <h3>Pengaturan Expression</h3>
+          <p class="placeholder-text">
+            Pengaturan akan muncul setelah Anda memilih expression.
+          </p>
+        </div>
+
+        <div class="output card">
+          <div class="output-header">
+            <h3>Expression Generator</h3>
+            <button id="copy-expression" type="button">Copy</button>
+          </div>
+          <pre id="expression-output"><code>// Pilih expression untuk melihat hasilnya</code></pre>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <p>Made with ❤️ oleh KuhyaKuyaTools</p>
+    </footer>
+
+    <template id="expression-item-template">
+      <li class="expression-item" data-expression-id="">
+        <h3 class="item-title"></h3>
+        <p class="item-description"></p>
+        <span class="item-category"></span>
+      </li>
+    </template>
+
+    <script src="script.js"></script>
+  </body>
+</html>
